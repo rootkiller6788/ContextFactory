@@ -48,13 +48,15 @@ def build_pack(cands: Sequence[dict[str, Any]], cfg: dict[str, Any],
     by_source: dict[str, list[dict[str, Any]]] = {}
     for c in cands:
         by_source.setdefault(c["source"], []).append(c)
+    # 同一份权重下每条候选的分数**只算一次**（强制座位与候选池都要用）。
+    base_score = {id(c): score(c, cfg, w) for c in cands}
 
     # ---- ① 先满足 min_per_source（每个来源一个「最优 + 最短」座位）--------
     forced: list[dict[str, Any]] = []
     forced_src: list[str] = []
     for s in sorted(by_source):
         pool = by_source[s]
-        pick = max(pool, key=lambda c: (score(c, cfg, w) / max(1, c["tokens"]),
+        pick = max(pool, key=lambda c: (base_score[id(c)] / max(1, c["tokens"]),
                                         -c["tokens"], c["cid"]))
         forced.append(pick)
         forced_src.append(s)
@@ -92,21 +94,26 @@ def build_pack(cands: Sequence[dict[str, Any]], cfg: dict[str, Any],
     # 而不是一个事后统计出来的相关系数。
     forced_ids = {c["cid"] for c in forced}
     rest = [c for c in cands if c["cid"] not in forced_ids]
+    ratios = sorted(cfg["compress"]["ratios"])
+    min_tokens = int(cfg["compress"]["min_tokens"])
     pool: list[dict[str, Any]] = []
+    vals: list[float] = []
+    wts: list[int] = []
     for c in rest:
         pool.append(c)                       # 原版
-        for r in sorted(cfg["compress"]["ratios"]):
+        vals.append(base_score[id(c)])
+        wts.append(int(c["tokens"]))
+        if int(c["tokens"]) < min_tokens:
+            continue                         # 太短，不值得压
+        for r in ratios:
             if r >= 1.0:
                 continue
-            if int(c["tokens"]) < int(cfg["compress"]["min_tokens"]):
-                break                        # 太短，不值得压
             cc = compress_one(c, r, cfg, w)
             if int(cc["tokens"]) >= int(c["tokens"]):
                 continue
             pool.append(cc)
-    vals = [score(c, cfg, w) * float(c.get("utility_discount", 1.0))
-            for c in pool]
-    wts = [int(c["tokens"]) for c in pool]
+            vals.append(score(cc, cfg, w) * float(cc.get("utility_discount", 1.0)))
+            wts.append(int(cc["tokens"]))
     sol = K.solve(cfg, vals, wts, capacity=cap - forced_tokens)
     chosen = [pool[i] for i in sol["dp"]["picked"]]
 

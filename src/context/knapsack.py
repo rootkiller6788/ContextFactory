@@ -116,8 +116,9 @@ def knapsack_greedy(items: Sequence[tuple[float, int]], capacity: int) -> tuple[
     """
     if capacity < 0:
         raise ValueError("capacity 不能为负")
+    dens = [_density(it) for it in items]
     idx = list(range(len(items)))
-    idx.sort(key=lambda i: (-_density(items[i]), i))   # tie-break 用下标 ⇒ 确定
+    idx.sort(key=lambda i: (-dens[i], i))   # tie-break 用下标 ⇒ 确定
     used = 0
     total = 0.0
     chosen: list[int] = []
@@ -130,7 +131,8 @@ def knapsack_greedy(items: Sequence[tuple[float, int]], capacity: int) -> tuple[
     # 一次补位：剩下的空间里还能塞进哪个「没选、放得下」的最大件
     remaining = capacity - used
     if remaining > 0:
-        rest = [i for i in idx if i not in set(chosen) and items[i][1] <= remaining]
+        picked = set(chosen)
+        rest = [i for i in idx if i not in picked and items[i][1] <= remaining]
         if rest:
             j = max(rest, key=lambda i: (items[i][0], -i))
             chosen.append(j)
@@ -143,7 +145,8 @@ def knapsack_bound(items: Sequence[tuple[float, int]], capacity: int) -> float:
     """分数背包上界（松弛掉整数约束）—— `dp ≤ bound` 必须恒成立。"""
     if capacity <= 0:
         return 0.0
-    order = sorted(range(len(items)), key=lambda i: (-_density(items[i]), i))
+    dens = [_density(it) for it in items]
+    order = sorted(range(len(items)), key=lambda i: (-dens[i], i))
     left = capacity
     total = 0.0
     for i in order:

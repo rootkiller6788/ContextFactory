@@ -66,10 +66,26 @@ def score(c: dict[str, Any], cfg: dict[str, Any], w: dict[str, float] | None = N
 
     `w is None` 时用配置里的权重。这是唯一对外入口 ——
     `utility_weighted` / `utility_accumulate` 只在互校里用。
+
+    ⚠️ 这是全流水线调用最热的函数（每次装包近两千次）：这里把
+    `weights(cfg)` 的建字典与 `len_discount` 的函数调用**就地展开**，
+    运算顺序与原式逐项一致（`a + b + c + d` 左结合）。
     """
-    ww = weights(cfg) if w is None else w
-    s = sum(ww[d] * float(c[d]) for d in DIMS)
-    return s * len_discount(int(c["tokens"]), cfg)
+    if w is None:
+        u = cfg["utility"]
+        s = (u["w_relevance"] * float(c["relevance"])
+             + u["w_priority"] * float(c["priority"])
+             + u["w_freshness"] * float(c["freshness"])
+             + u["w_reliability"] * float(c["reliability"]))
+    else:
+        s = (w["relevance"] * float(c["relevance"])
+             + w["priority"] * float(c["priority"])
+             + w["freshness"] * float(c["freshness"])
+             + w["reliability"] * float(c["reliability"]))
+    tokens = int(c["tokens"])
+    b = float(cfg["budget"]["tokens"])
+    lam = float(cfg["utility_spec"]["len_penalty"])
+    return s * (1.0 / (1.0 + lam * (tokens / b)))
 
 
 def utility_of_pack(pack: list[dict[str, Any]], cfg: dict[str, Any],
