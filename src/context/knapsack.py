@@ -22,6 +22,7 @@ s.t. Σ_i Tokens(c_i) ≤ B
 
 from __future__ import annotations
 
+import math
 from typing import Any, Iterable, Sequence
 
 #: DP 的哨兵：**不可达**（不是 0 —— 0 是一个合法效用）。
@@ -54,15 +55,33 @@ def knapsack_dp(items: Sequence[tuple[float, int]], capacity: int,
         wt.append((w + scale - 1) // scale)
     cap = capacity // scale
 
+    # **按所有重量的最大公约数缩放容量轴**（精确，不是近似）：
+    # 可达容量永远落在 g 的倍数上，其余格点恒为 `_NEG`。
+    # 本项目 token 全是 4 的倍数（长度抖动按 4 对齐、压缩也按 4 取整），
+    # 缩放后 DP 的容量轴短 4 倍（默认 896 → 224），结果逐位不变。
+    g = cap
+    for w in wt:
+        if w > 0:
+            g = math.gcd(g, w)
+            if g == 1:
+                break
+    if g > 1:
+        wt = [w // g for w in wt]
+        cap //= g
+
     dp = [_NEG] * (cap + 1)
     dp[0] = 0.0
-    # `pick[i][c]` = 第 i 件是否被选（**逆序遍历**时记下）
-    pick: list[list[bool]] = [[False] * (cap + 1) for _ in range(n)]
+    # `pick[i][c]` = 第 i 件是否被选（**逆序遍历**时记下）。
+    # 用 `bytearray`（每格 1 字节）而不是 `list[bool]`（每格一个指针），
+    # 且单件超预算的行走 `None` —— 它们永远不会被选。
+    pick: list[bytearray | None] = [
+        None if wt[i] > cap else bytearray(cap + 1) for i in range(n)]
 
     for i, (val, _) in enumerate(items):
-        wi = wt[i]
-        if wi > cap:
+        row = pick[i]
+        if row is None:
             continue                     # 单件超预算 ⇒ 永远选不上
+        wi = wt[i]
         # ⚠️ 必须**从大到小**遍历容量（0/1 背包，不是无限背包）
         for c in range(cap, wi - 1, -1):
             prev = dp[c - wi]
@@ -71,9 +90,9 @@ def knapsack_dp(items: Sequence[tuple[float, int]], capacity: int,
             cand = prev + val
             if cand > dp[c]:
                 dp[c] = cand
-                pick[i][c] = True
+                row[c] = 1
 
-    best_c = max(range(cap + 1), key=lambda c: dp[c])
+    best_c = max(range(cap + 1), key=dp.__getitem__)
     best = dp[best_c]
     if best is _NEG:
         return 0.0, []
@@ -81,7 +100,8 @@ def knapsack_dp(items: Sequence[tuple[float, int]], capacity: int,
     chosen: list[int] = []
     c = best_c
     for i in range(n - 1, -1, -1):
-        if pick[i][c]:
+        row = pick[i]
+        if row is not None and row[c]:
             chosen.append(i)
             c -= wt[i]
     chosen.reverse()
