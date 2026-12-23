@@ -811,14 +811,22 @@ def _c66(p, cfg, specs, tasks):
     """
     import subprocess
     import sys
+    from concurrent.futures import ThreadPoolExecutor
     from pathlib import Path as _P
     root = _P(__file__).resolve().parents[2]
     cmds = ["run", "check", "visualize", "verify", "show", "dump-config"]
-    bad = []
-    for cmd in cmds:
-        proc = subprocess.run([sys.executable, "main.py", cmd, "--help"],
+
+    def _help(cmd: str):
+        return subprocess.run([sys.executable, "main.py", cmd, "--help"],
                               cwd=root, capture_output=True, text=True,
                               encoding="utf-8")
+
+    # 6 个子进程互相独立，并发跑（结果仍按 `cmds` 顺序取）：
+    # 串行时每个 Python 启动约 0.1s，这一条用例就成了整个对抗层的一半耗时。
+    with ThreadPoolExecutor(max_workers=len(cmds)) as pool:
+        procs = list(pool.map(_help, cmds))
+    bad = []
+    for cmd, proc in zip(cmds, procs):
         if proc.returncode != 0:
             bad.append(f"{cmd}:rc={proc.returncode}")
             continue
