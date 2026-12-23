@@ -1,0 +1,146 @@
+{
+ "acceptance": {
+  "matrix_gap_max": 0,
+  "max_budget_utilization": 1.0,
+  "max_compressed_utility_per_token": 0.05,
+  "max_knapsack_gap_rel": 0.2,
+  "min_attribution_share": 0.05,
+  "min_budget_utilization": 0.55,
+  "min_candidates": 400,
+  "min_compressed_candidates": 20,
+  "min_conflicts_resolved": 1,
+  "min_dedup_removed": 5,
+  "min_feasible": 150,
+  "min_knapsack_gap_value": 0.0,
+  "min_pareto_points": 3,
+  "min_policy_improvement": 0.0,
+  "min_sources_represented": 3,
+  "min_utility_gain_over_topk": 1.05,
+  "n_expectations_min": 12
+ },
+ "axes": {
+  "freshness": [
+   0.1,
+   0.4,
+   0.7,
+   1.0
+  ],
+  "kind": [
+   "instruction",
+   "fact",
+   "evidence",
+   "example",
+   "tool_result"
+  ],
+  "length": [
+   32,
+   128,
+   512,
+   2048
+  ],
+  "relevance": [
+   0.2,
+   0.5,
+   0.8,
+   0.95
+  ],
+  "source": [
+   "system",
+   "memory",
+   "rag",
+   "tools",
+   "history",
+   "state"
+  ]
+ },
+ "baselines": {
+  "topk_modes": [
+   "relevance",
+   "freshness",
+   "recent_first"
+  ]
+ },
+ "budget": {
+  "min_per_source": 1,
+  "reserved_tokens": 128,
+  "tokens": 1024
+ },
+ "compress": {
+  "min_tokens": 64,
+  "ratios": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "utility_discount": 0.5
+ },
+ "conflict": {
+  "conflict_penalty": 0.5,
+  "overlap_threshold": 0.6
+ },
+ "kind_priority": {
+  "evidence": 0.7,
+  "example": 0.5,
+  "fact": 0.65,
+  "instruction": 1.0,
+  "tool_result": 0.85
+ },
+ "objectives": {
+  "coverage": {
+   "direction": 1,
+   "key": "source_coverage"
+  },
+  "tokens": {
+   "direction": -1,
+   "key": "tokens_used"
+  },
+  "utility": {
+   "direction": 1,
+   "key": "utility_total"
+  }
+ },
+ "order": {
+  "edge_frac": 0.4,
+  "lost_in_the_middle": true
+ },
+ "paths": {
+  "sources": "data/sources",
+  "tasks": "data/tasks.json"
+ },
+ "policy": {
+  "lr": 0.4,
+  "n_probes": 8,
+  "rounds": 6,
+  "sigma": 0.15,
+  "tasks_per_round": 24
+ },
+ "seed": 20261004,
+ "source_trust": {
+  "history": 0.8,
+  "memory": 0.75,
+  "rag": 0.6,
+  "state": 0.9,
+  "system": 1.0,
+  "tools": 0.95
+ },
+ "tasks": {
+  "n": 60,
+  "need_tokens": 512,
+  "topic_frac": {
+   "evidence": 0.25,
+   "example": 0.15,
+   "fact": 0.35,
+   "instruction": 0.25
+  }
+ },
+ "utility": {
+  "w_freshness": 0.2,
+  "w_priority": 0.25,
+  "w_relevance": 0.4,
+  "w_reliability": 0.15
+ },
+ "utility_spec": {
+  "len_penalty": 0.35,
+  "redundancy_penalty": 0.6
+ }
+}

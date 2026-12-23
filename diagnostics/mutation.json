@@ -1,0 +1,408 @@
+{
+ "n_cases": 66,
+ "n_proven": 66,
+ "n_generic": 56,
+ "n_targeted": 10,
+ "n_timeout": 0,
+ "seed": 20261004,
+ "max_mut": 24,
+ "case_time_budget_s": 45.0,
+ "results": [
+  {
+   "name": "a_cheaper_ratio_never_keeps_more_tokens",
+   "killer": "set compress.json:compress.json.rows[377].ratio -> -1.5",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "adversarial_cases_all_ran_with_their_inputs_present",
+   "killer": "把 inputs_present 里删掉一个（= 声明的输入集与实际不符）",
+   "kind": "targeted",
+   "timeout": false
+  },
+  {
+   "name": "attribution_covers_exactly_the_pack_sources",
+   "killer": "del attribution.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "attribution_shares_sum_to_one",
+   "killer": "set attribution.json:attribution.json.rows[5].utility_share -> -1.128487",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "attribution_totals_match_the_pack",
+   "killer": "del attribution.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "axes_are_non_empty_and_have_no_duplicates",
+   "killer": "清空轴 cfg.axes.source",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "baseline_modes_are_all_declared",
+   "killer": "del baselines.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "baselines_respect_the_same_capacity",
+   "killer": "del baselines.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "budget_utilization_matches_tokens_over_capacity",
+   "killer": "del packs.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "candidate_dimensions_are_in_range",
+   "killer": "set candidates.json:candidates.json.rows[1722].freshness -> -2.0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "candidate_reliability_matches_the_source_trust",
+   "killer": "set candidates.json:candidates.json.rows[1377].reliability -> -1.6",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "candidate_tokens_match_their_cell",
+   "killer": "set candidates.json:candidates.json.rows[1618].tokens -> 0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "candidates_have_unique_ids",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "compression_never_increases_utility",
+   "killer": "set compress.json:compress.json.rows[453].utility_before -> -1.793705",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "compression_reduces_tokens",
+   "killer": "set compress.json:compress.json.rows[461].tokens_before -> 0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "compression_utility_loss_is_positive",
+   "killer": "set compress.json:compress.json.rows[238].utility_loss -> -1.287959",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "config_round_trips_through_disk",
+   "killer": "清空轴 cfg.axes.source",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "conflict_drops_only_facts_in_shared_topics",
+   "killer": "del conflicts.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "conflict_rows_keep_only_the_best",
+   "killer": "del conflicts.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "conflicts_have_at_least_two_contenders",
+   "killer": "del conflicts.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "dedup_and_conflict_preserve_total_accounting",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "dedup_keeps_the_higher_utility_of_a_pair",
+   "killer": "del dedup.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "dedup_never_increases_the_candidate_count",
+   "killer": "del dedup.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "dedup_only_removes_within_the_same_source",
+   "killer": "del dedup.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "dp_never_exceeds_the_fractional_bound",
+   "killer": "set crosscheck.json:crosscheck.json.knapsack.rows[10].bound -> 0.0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "every_acceptance_threshold_is_wired",
+   "killer": "往 cfg.acceptance 塞一个源码里没人读的键",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "every_cell_has_at_least_one_candidate",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "every_kind_axis_has_a_declared_priority",
+   "killer": "从 cfg.kind_priority 删掉轴里有的 `instruction`",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "every_packed_candidate_is_feasible_and_kept",
+   "killer": "del conflicts.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "every_source_axis_has_a_declared_trust",
+   "killer": "从 cfg.source_trust 删掉轴里有的 `system`",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "every_subcommand_help_declares_readwrite",
+   "killer": "让 CLI 的 `--help` 丢掉 `会写盘`/`只读` 标记（= 有人改了 description 忘了带）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "expectations_counts_add_up",
+   "killer": "set expectations.json:expectations.json.n_unmeasurable -> 1",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "expectations_have_unique_ids",
+   "killer": "把两条期望的 id 改成一样（= 期望清单有重号）",
+   "kind": "targeted",
+   "timeout": false
+  },
+  {
+   "name": "frontier_counts_are_consistent",
+   "killer": "del frontier.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "greedy_never_beats_dp",
+   "killer": "set crosscheck.json:crosscheck.json.knapsack.rows[1].dp -> 0.0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "matrix_every_row_is_feasible_or_flagged",
+   "killer": "del matrix.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "matrix_frontier_contains_no_dominated_point",
+   "killer": "set frontier.json:frontier.json.rows[2].utility_total -> -7.681031",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "no_stale_config_keys_on_disk",
+   "killer": "往 cfg.source_trust 加一个轴里没有的键",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "no_undeclared_time_key_in_the_versioned_products",
+   "killer": "往候选里塞一个 `wall_clock_s`（= 实测耗时混进模型读数）",
+   "kind": "targeted",
+   "timeout": false
+  },
+  {
+   "name": "order_is_a_permutation_of_the_pack",
+   "killer": "del order.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "order_keeps_exactly_the_declared_edge_segments",
+   "killer": "del order.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "order_respects_lost_in_the_middle",
+   "killer": "del order.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "pack_covers_every_source_at_least_once",
+   "killer": "del packs.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "pack_has_no_duplicate_candidates",
+   "killer": "del packs.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "pack_never_exceeds_its_capacity",
+   "killer": "del packs.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "pack_utility_equals_the_sum_of_its_parts",
+   "killer": "del crosscheck.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "policy_improvement_is_consistent",
+   "killer": "del policy.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "policy_trace_is_monotone_in_the_objective",
+   "killer": "set policy.json:policy.json.trace[3].objective -> -2.0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "policy_weights_stay_on_the_simplex",
+   "killer": "set policy.json:policy.json.trace[2].w.priority -> 0.0",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "protocol_digest_changes_when_the_axes_change",
+   "killer": "清空轴 cfg.axes.length",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "protocol_digest_is_stable",
+   "killer": "清空轴 cfg.axes.source",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "report_is_a_pure_function_of_the_products",
+   "killer": "让 report.render 每次输出不一样（= 渲染器不是产物的纯函数）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "report_mentions_every_declared_section",
+   "killer": "让 report.render 每次输出不一样（= 渲染器不是产物的纯函数）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "report_numbers_match_the_products",
+   "killer": "让 report.render 每次输出不一样（= 渲染器不是产物的纯函数）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "scored_rows_are_sorted_and_cover_every_candidate",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "summary_counts_match_their_sources",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "summary_reports_the_acceptance_and_adversarial_counts",
+   "killer": "set adversarial.json:adversarial.json.n_cases -> 133",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "the_best_baseline_is_really_the_best",
+   "killer": "del baselines.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "the_fanout_is_a_full_cartesian_product",
+   "killer": "del candidates.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "the_gain_over_baseline_is_consistent",
+   "killer": "del baselines.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "utility_decreases_with_tokens",
+   "killer": "让长度折扣随 token 变大而**变大**（= 反单调，与『越短越划算』相反）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "utility_implementations_agree",
+   "killer": "del scored.json -> None",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "utility_is_in_the_unit_interval",
+   "killer": "set scored.json:scored.json.rows[2721].utility -> -1.490742",
+   "kind": "generic",
+   "timeout": false
+  },
+  {
+   "name": "utility_is_monotone_in_each_dimension",
+   "killer": "把 utility_weighted 改成「reliability 的权重取负」（= 某一维抬高反而降效用）",
+   "kind": "source",
+   "timeout": false
+  },
+  {
+   "name": "utility_weights_sum_to_one",
+   "killer": "把 cfg.utility.w_relevance 抬高 0.5（看权重和是否还守 1）",
+   "kind": "cfg",
+   "timeout": false
+  },
+  {
+   "name": "version_digest_covers_every_declared_file",
+   "killer": "版本清单里删掉一个文件（= 声明的文件集与实际产物漂移）",
+   "kind": "targeted",
+   "timeout": false
+  }
+ ]
+}

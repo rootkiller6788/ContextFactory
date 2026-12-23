@@ -1,0 +1,52 @@
+{
+ "sources": [
+  {
+   "name": "system",
+   "n_items": 24,
+   "avg_latency_ms": 0.0,
+   "cost_per_1k_tokens": 0.0,
+   "trust_key": "system",
+   "description": "系统提示与不可变指令"
+  },
+  {
+   "name": "memory",
+   "n_items": 160,
+   "avg_latency_ms": 4.0,
+   "cost_per_1k_tokens": 0.2,
+   "trust_key": "memory",
+   "description": "长期记忆（过去经历的摘要）"
+  },
+  {
+   "name": "rag",
+   "n_items": 220,
+   "avg_latency_ms": 18.0,
+   "cost_per_1k_tokens": 0.5,
+   "trust_key": "rag",
+   "description": "外部知识检索（RAGFactory 的输出）"
+  },
+  {
+   "name": "tools",
+   "n_items": 120,
+   "avg_latency_ms": 30.0,
+   "cost_per_1k_tokens": 0.1,
+   "trust_key": "tools",
+   "description": "工具调用结果"
+  },
+  {
+   "name": "history",
+   "n_items": 200,
+   "avg_latency_ms": 2.0,
+   "cost_per_1k_tokens": 0.2,
+   "trust_key": "history",
+   "description": "本轮对话历史"
+  },
+  {
+   "name": "state",
+   "n_items": 60,
+   "avg_latency_ms": 6.0,
+   "cost_per_1k_tokens": 0.3,
+   "trust_key": "state",
+   "description": "运行时状态（当前任务/工具/环境）"
+  }
+ ]
+}
